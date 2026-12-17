@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: /Users/shreyas/Desktop/Hustle/songbird/build
+  Remove: [-m*, -f*]
+  BuiltinHeaders: QueryDriver

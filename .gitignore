@@ -1,0 +1,10 @@
+# ESP-IDF generated build files
+build/
+
+# Eclipse IDE metadata
+.project
+.cproject
+.settings/
+
+# macOS
+.DS_Store
