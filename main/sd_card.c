@@ -35,6 +35,7 @@ esp_err_t sd_card_init(void){
 		
 	sdmmc_host_t host = SDSPI_HOST_DEFAULT();
 	host.slot = SPI2_HOST;
+	host.max_freq_khz = 4000;
 	
 	esp_vfs_fat_mount_config_t mount_config;
 	mount_config.format_if_mount_failed = false;
