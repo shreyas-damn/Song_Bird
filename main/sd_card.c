@@ -7,6 +7,8 @@
 #include "hal/spi_types.h"
 #include <driver/spi_master.h>
 #include "esp_vfs_fat.h"
+#include "sd_protocol_types.h"
+#include "soc/gpio_num.h"
 #include <sdmmc_cmd.h>
 #include <driver/sdspi_host.h>
 
@@ -23,22 +25,33 @@ esp_err_t sd_card_init(void){
 		&buscfg, 
 		 SPI_DMA_CH_AUTO);
 		 
-	sdspi_device_config_t slot_config;
-	slot_config = SDSPI_DEVICE_CONFIG_DEFAULT()
-	{                                                                          
-		.host_id = SPI2_HOST,                                         			
-		.gpio_cs = GPIO_NUM_5,                                                
-		.gpio_cd = SDSPI_SLOT_NO_CD,                                        	 
-		.gpio_wp = SDSPI_SLOT_NO_WP,                                           
-		.gpio_int = GPIO_NUM_NC,                                               
-		.gpio_wp_polarity = SDSPI_IO_ACTIVE_LOW,                               
-		.duty_cycle_pos = 0,                                                   
-		.wait_for_miso = 0,                                                    
-	};
-		
-		
+	if (ret != ESP_OK){
+		return ret;
+	}
 	
-		 
-	return ret;
-		 
+	sdspi_device_config_t slot_config = SDSPI_DEVICE_CONFIG_DEFAULT();
+	slot_config.gpio_cs = GPIO_NUM_5;
+	slot_config.host_id = SPI2_HOST;
+		
+	sdmmc_host_t host = SDSPI_HOST_DEFAULT();
+	host.slot = SPI2_HOST;
+	
+	esp_vfs_fat_mount_config_t mount_config;
+	mount_config.format_if_mount_failed = false;
+	mount_config.max_files = 5;
+	mount_config.allocation_unit_size = 16*1024;
+	
+	sdmmc_card_t *card_ptr;
+	char mount_path[] = "/sdcard";
+	ret = esp_vfs_fat_sdspi_mount(
+		mount_path, 
+		&host, 
+		&slot_config, 
+		&mount_config,
+		&card_ptr
+	);	 
+	if (ret != ESP_OK){
+		return ret;
+	}
+	return ESP_OK;
 }
