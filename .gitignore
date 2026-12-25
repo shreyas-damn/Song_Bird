@@ -16,3 +16,4 @@ song_bird_pcb/~*.lck
 
 # macOS
 .DS_Store
+song_bird_pcb/.history/
