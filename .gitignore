@@ -8,3 +8,11 @@ build/
 
 # macOS
 .DS_Store
+# KiCad local settings
+song_bird_pcb/*.kicad_prl
+
+# KiCad lock files
+song_bird_pcb/~*.lck
+
+# macOS
+.DS_Store
