@@ -685,7 +685,7 @@
         "uuid": "568da018-e951-485b-9a7d-2293d8c42df3"
       }
     ],
-    "used_designators": "R_Prog1,SW1-4,Q1-2,D1-4,#PWR1-32,C1-16,R1-11,J1-3,#FLG1-4,P1,U1-4",
+    "used_designators": "R_Prog1,SW1-8,Q1-2,D1-4,#PWR1-53,C1-23,R1-24,J1-4,#FLG1-5,P1,U1-5",
     "variants": []
   },
   "sheets": [
@@ -704,6 +704,18 @@
     [
       "dbf60222-54eb-4ecf-899e-bc08988302ba",
       "CH340C"
+    ],
+    [
+      "335fc70a-8ee8-4645-b383-615147ec68be",
+      "Micro_SD"
+    ],
+    [
+      "d7f710ef-2424-47bb-80fe-c3e56ca41dc1",
+      "OLED"
+    ],
+    [
+      "fb945e7d-18d1-4795-aa80-ab93a991bc02",
+      "USB_C"
     ]
   ],
   "text_variables": {},

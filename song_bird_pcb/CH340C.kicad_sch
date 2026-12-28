@@ -306,19 +306,19 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -5.08 13.97 0)
+			(property "Reference" "U4"
+				(at 2.1433 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
+					(justify left)
 				)
 			)
 			(property "Value" "CH340C"
-				(at 1.27 13.97 0)
+				(at 2.1433 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -452,7 +452,7 @@
 						)
 					)
 				)
-				(pin power_out line
+				(pin power_in line
 					(at 0 15.24 270)
 					(length 2.54)
 					(name "V3"
@@ -1257,16 +1257,6 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 83.82) (xy 134.62 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0bf25d0e-4c95-42fe-b863-20ee00ad9167")
-	)
-	(wire
-		(pts
 			(xy 186.69 110.49) (xy 186.69 107.95)
 		)
 		(stroke
@@ -1424,6 +1414,16 @@
 			(type default)
 		)
 		(uuid "9b7c1b84-0822-4a29-801e-a340ba7feaf9")
+	)
+	(wire
+		(pts
+			(xy 134.62 83.82) (xy 134.62 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0cc1fed-3c16-49b0-9d40-86613cb21b2a")
 	)
 	(wire
 		(pts
